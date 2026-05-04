@@ -7,3 +7,5 @@ terraform.tfvars
 
 # SSH keys
 *.pem
+config.bat
+node_modules
