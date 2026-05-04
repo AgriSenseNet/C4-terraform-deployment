@@ -205,7 +205,7 @@ resource "aws_security_group" "lb" {
 # EC2 INSTANCES — the 4 virtual servers
 # ─────────────────────────────────────────
 
-# Bastion Host (public subnet)
+# Bastion Host (public subnet) — t3.micro, only does SSH jumping
 resource "aws_instance" "bastion" {
   ami                    = "ami-0c02fb55956c7d316"
   instance_type          = "t3.micro"
@@ -215,30 +215,30 @@ resource "aws_instance" "bastion" {
   tags = { Name = "bastion" }
 }
 
-# Kubernetes Control Plane (private subnet)
+# Kubernetes Control Plane (private subnet) — c7i-flex.large (2 vCPU, 4GB RAM)
 resource "aws_instance" "k8s_control_plane" {
   ami                    = "ami-0c02fb55956c7d316"
-  instance_type          = "t3.micro"
+  instance_type          = "c7i-flex.large"
   subnet_id              = aws_subnet.private.id
   key_name               = var.key_pair_name
   vpc_security_group_ids = [aws_security_group.k8s.id]
   tags = { Name = "k8s-control-plane" }
 }
 
-# Worker Node 1 (private subnet)
+# Worker Node 1 (private subnet) — c7i-flex.large (2 vCPU, 4GB RAM)
 resource "aws_instance" "worker_1" {
   ami                    = "ami-0c02fb55956c7d316"
-  instance_type          = "t3.micro"
+  instance_type          = "c7i-flex.large"
   subnet_id              = aws_subnet.private.id
   key_name               = var.key_pair_name
   vpc_security_group_ids = [aws_security_group.k8s.id]
   tags = { Name = "k8s-worker-1" }
 }
 
-# Worker Node 2 (private subnet)
+# Worker Node 2 (private subnet) — c7i-flex.large (2 vCPU, 4GB RAM)
 resource "aws_instance" "worker_2" {
   ami                    = "ami-0c02fb55956c7d316"
-  instance_type          = "t3.micro"
+  instance_type          = "c7i-flex.large"
   subnet_id              = aws_subnet.private.id
   key_name               = var.key_pair_name
   vpc_security_group_ids = [aws_security_group.k8s.id]
